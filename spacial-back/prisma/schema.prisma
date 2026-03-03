@@ -1,0 +1,25 @@
+// Prisma schema for spacial-back
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model File {
+  id        String   @id @default(cuid())
+  name      String
+  project   String
+  type      String
+  creator   String
+  status    String
+  size      Int
+  s3Url     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([project, type])
+}
